@@ -1,0 +1,174 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlaqueBoyMax</title>
+<meta name="description" content="PlaqueBoyMax official releases and unreleased tracks. Unofficial fan archive.">
+<meta name="theme-color" content="#08090b">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://tryxplts.github.io/pbm/">
+<meta property="og:title" content="PlaqueBoyMax archive">
+<meta property="og:description" content="346 tracks, official and unreleased. Unofficial fan archive.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tryxplts.github.io/pbm/">
+<meta name="twitter:card" content="summary">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://i.ytimg.com data:; script-src 'self' https://www.youtube.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com; connect-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=29">
+</head>
+<body>
+<a class="skip" href="#tracks">Skip to tracks</a>
+
+<div class="banner">
+  <span class="banner__star" aria-hidden="true">✦</span>
+  <p class="banner__text"><b id="bannerCount">346</b> tracks: official + unreleased</p>
+  <button class="banner__cta" id="shuffleAll" type="button">Shuffle</button>
+</div>
+
+<div class="page">
+  <div class="sheet">
+    <header class="masthead">
+      <div class="masthead__brand">
+        <span class="masthead__logo" aria-hidden="true"><img src="assets/star-spin.webp" alt=""></span>
+        <h1>PlaqueBoyMax</h1>
+        <span class="masthead__tag">5$TAR</span>
+      </div>
+      <div class="masthead__meta">
+        <span>Archive</span>
+        <b id="archiveCount">346</b>
+      </div>
+    </header>
+
+    <div class="app">
+      <aside class="rail" aria-label="Player">
+        <div class="poster">
+          <div class="poster__bar">
+            <span>Now playing</span>
+            <span class="tag" id="kindTag" hidden></span>
+          </div>
+
+          <div class="art">
+            <div class="art__empty" id="artPlaceholder" aria-hidden="true">
+              <img src="assets/max.webp" alt="">
+            </div>
+            <img id="nowArt" alt="" hidden>
+            <span class="art__sticker" aria-hidden="true"><img src="assets/star-spin.webp" alt=""></span>
+          </div>
+
+          <div class="now__meta">
+            <h2 id="nowTitle">Nothing playing</h2>
+            <p class="now__src" id="nowSrc"></p>
+          </div>
+
+          <div class="seek">
+            <div class="progress" id="progress" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress__fill" id="progressFill"></div>
+              <div class="progress__knob" id="progressKnob"></div>
+            </div>
+            <div class="seek__times"><span id="timeNow">0:00</span><span id="timeEnd">0:00</span></div>
+          </div>
+
+          <div class="transport">
+            <button class="iconbtn" id="shuffle" type="button" aria-label="Shuffle" aria-pressed="false" title="Shuffle (S)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M21 3l-7 7M4 20l7-7M16 21h5v-5M21 21l-7-7M4 4l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="iconbtn" id="prev" type="button" aria-label="Previous track" title="Previous (J)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>
+            </button>
+            <button class="playbtn" id="play" type="button" aria-label="Play" title="Play (Space)">
+              <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+            </button>
+            <button class="iconbtn" id="next" type="button" aria-label="Next track" title="Next (K)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>
+            </button>
+            <button class="iconbtn" id="repeat" type="button" aria-label="Repeat: off" aria-pressed="false" title="Repeat (R)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="repeatone" id="repeatOne">1</span>
+            </button>
+          </div>
+
+          <div class="volume">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            <input id="vol" type="range" min="0" max="100" value="80" aria-label="Volume">
+          </div>
+        </div>
+      </aside>
+
+      <main class="stage" id="top">
+        <section class="notice" aria-label="Contact">
+          <p class="notice__title">If anything does not work,<br>please contact me.</p>
+          <div class="notice__contacts">
+            <div class="contact-row">
+              <span class="contact-label">Email</span>
+              <a class="contact-value" href="mailto:spydir@tutamail.com">spydir@tutamail.com</a>
+              <button class="copybtn" type="button" data-copy="spydir@tutamail.com" aria-label="Copy email address">Copy</button>
+            </div>
+            <div class="contact-row">
+              <span class="contact-label">Discord</span>
+              <span class="contact-value">@securityreasons</span>
+              <button class="copybtn" type="button" data-copy="@securityreasons" aria-label="Copy Discord username">Copy</button>
+            </div>
+          </div>
+          <p class="notice__note">Songs to add or any other request: email or Discord.</p>
+        </section>
+
+        <div class="stage__top">
+          <div class="tabs" role="tablist" aria-label="Catalog filter">
+            <button role="tab" class="tab is-active" data-filter="all" aria-selected="true">All <span id="tab-all">346</span></button>
+            <button role="tab" class="tab" data-filter="official" aria-selected="false">Official <span id="tab-official">49</span></button>
+            <button role="tab" class="tab" data-filter="vault" aria-selected="false">Unreleased <span id="tab-vault">297</span></button>
+          </div>
+
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input id="search" type="search" placeholder="Search" aria-label="Search" autocomplete="off" spellcheck="false">
+          </label>
+        </div>
+
+        <div class="list-wrap">
+          <div class="tracks" id="tracks">
+            <div class="tracks__head" aria-hidden="true">
+              <span>#</span><span></span><span>Track</span><span>Time</span>
+            </div>
+            <ol id="list" class="list"></ol>
+            <p class="empty" id="empty" hidden>No matches.</p>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <footer class="sheet__foot">
+      <span>Unofficial fan archive <i aria-hidden="true">✦</i> not affiliated</span>
+      <a id="ytLink" href="https://www.youtube.com/watch?v=ybniRNrFN80" target="_blank" rel="noopener noreferrer">Playback via YouTube ↗</a>
+    </footer>
+  </div>
+</div>
+
+<div class="yt-hidden" aria-hidden="true"><div id="ytPlayer"></div></div>
+
+<script src="data.js?v=29"></script>
+<script src="app.js?v=29"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
